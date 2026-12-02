@@ -1,0 +1,70 @@
+# ==============================================================================
+# Privacy, Clinical Data, & Model Artifact Safeguards
+# This repository is RESULTS-ONLY. Never commit raw recordings, patient IDs,
+# credentials, training scripts, or model weights.
+# ==============================================================================
+
+# Clinical / Polysomnography (PSG) raw & preprocessed data
+*.edf
+*.edf+
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.mat
+*.parquet
+*.feather
+*.pkl
+*.pickle
+raw_data/
+data/
+dataset/
+datasets/
+cache/
+shards/
+splits/
+metadata/
+clinical_data/
+
+# Model checkpoints, exported weights, & archives
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+*.ort
+*.tflite
+*.bin
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+checkpoints/
+models/
+weights/
+exports/
+
+# Credentials & API keys
+kaggle.json
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets/
+
+# Notebooks & local build / scratch artifacts
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+tmp/
+temp/
+scratch/
