@@ -56,10 +56,12 @@ All systems were evaluated on the exact same **`N = 111` patient-level holdout t
 
 | System | Runtime / Mode | Age-Cond. AUROC | Positive Recall | Official Reward | AUPRC | Params | Size (MB) | Window P50 / P95 (ms) | Night Latency (s) | Peak RSS (MB) | Peak Alloc (MB) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Official PhysioNet 2026 Baseline** | Batch FP32 | `0.4343` | `0.0000` (`0/9`) | `-0.014` | `0.1703` | `4,091` | `0.073` | N/A (Batch) | `3.41` | `2,464.3` | `1,330.76` |
+| **Official PhysioNet 2026 Baseline** | Full-Night Batch (Random Forest) | `0.4343` | `0.0000` (`0/9`) | `-0.014` | `0.1703` | `4,091*` | `0.073` | N/A (Batch) | `3.41` | `2,464.3` | `1,330.76` |
 | **Reference Uncompressed Teacher** | Streaming PyTorch FP32 | `0.6934` | `0.7778` (`7/9`) | `+1.129` | `0.1685` | `1,947,102` | `7.478` | `9.40` / `22.86` | `12.95` | `683.6` | `2.29` |
 | **Compact Streaming Model** | Streaming PyTorch FP32 | `0.7883` | `1.0000` (`9/9`) | `+1.138` | `0.2163` | `390,861` | `1.552` | `4.78` / `11.25` | `7.33` | `659.3` | `2.07` |
 | **Final Quantized Edge Model** | **Streaming Quantized ONNX** | **`0.8029`** | **`1.0000` (`9/9`)** | **`+1.158`** | **`0.2155`** | **`388,946`** | **`0.481`** | **`1.15` / `3.35`** | **`3.18`** | **`217.8`** | **`2.08`** |
+
+*\*The Official Baseline executes the unmodified [`python-example-2026`](https://github.com/physionetchallenges/python-example-2026) starter template (scikit-learn Random Forest over full-night recordings); `4,091*` denotes equivalent decision-tree node parameters plus imputer statistics (`model.sav` = `0.073 MB`).*
 
 ### System Efficiency Highlights
 
@@ -87,7 +89,7 @@ All systems were evaluated on the exact same **`N = 111` patient-level holdout t
 | :--- | :--- |
 | [`README.md`](./README.md) | Executive overview, edge deployment problem statement, and consolidated holdout benchmark tables. |
 | [`benchmark_report.pdf`](./benchmark_report.pdf) | Publication-quality 4-page technical benchmark report with clinical/system comparison tables and 3 high-DPI evaluation figures. |
-| [`predictions_anonymized.csv`](./predictions_anonymized.csv) | Fully anonymized binary holdout confusion-matrix predictions (`id,predict,actual` for `sample_001`–`sample_111`, matching `TP=9, FP=62, FN=0, TN=40`; zero patient or site identifiers). |
+| [`predictions.csv`](./predictions.csv) | Fully anonymized binary holdout confusion-matrix predictions (`id,predict,actual` for `sample_001`–`sample_111`, matching `TP=9, FP=62, FN=0, TN=40`; zero patient or site identifiers). |
 | [`.gitignore`](./.gitignore) | Repository safeguards blocking raw clinical recordings, patient metadata, model weights, and credentials. |
 
 ---
